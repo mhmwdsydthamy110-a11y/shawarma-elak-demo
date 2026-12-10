@@ -66,3 +66,6 @@ body[data-cart-key="khalaha"]{--cart-accent:#D63B25;--cart-accent-ink:#fff;--car
 body[data-cart-key="almasmak"]{--cart-accent:#C8A34A;--cart-accent-ink:#0B1B24;--cart-ink:#0B1B24;--cart-soft:#F4F1E8;--cart-line:rgba(26,18,13,.14)}
 body[data-cart-key="lily"]{--cart-accent:#7E9A6B;--cart-accent-ink:#fff;--cart-ink:#1E2420;--cart-soft:#FBF7EF;--cart-line:rgba(26,18,13,.14)}
 body[data-cart-key="burger95"]{--cart-accent:#F5C518;--cart-accent-ink:#141210;--cart-ink:#141210;--cart-soft:#FFF6DC;--cart-line:rgba(26,18,13,.14)}
+
+img{color:transparent;font-size:0}
+.mi-th,.pdp-media{background-color:rgba(0,0,0,.06)}

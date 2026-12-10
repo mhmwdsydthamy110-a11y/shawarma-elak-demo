@@ -22,3 +22,6 @@
 .hero .kick{color:rgba(255,255,255,.9)!important}
 .head .mark-ar,.head .mark-en,.head .nav a{color:#fff!important}
 .hero--card .hero-card{object-position:center 74%}
+
+img{color:transparent;font-size:0}
+.mi-th,.pdp-media{background-color:rgba(0,0,0,.06)}
