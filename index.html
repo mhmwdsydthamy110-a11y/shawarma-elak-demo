@@ -3,32 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>شاورما إلك — شاورما وبرجر | جدة</title>
 <meta name="description" content="شاورما إلك في جدة: شاورما محمرة، صاروخ، برجر، وبوكسات لللمة. عدة فروع في جدة، والطلب على واتساب.">
 <meta name="theme-color" content="#170F10">
+<link rel="canonical" href="https://mhmwdsydthamy110-a11y.github.io/shawarma-elak-demo/">
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="شاورما إلك">
 <meta property="og:title" content="شاورما إلك — جدة">
 <meta property="og:description" content="شاورما إلك في جدة: شاورما محمرة، صاروخ، برجر، وبوكسات لللمة. عدة فروع في جدة، والطلب على واتساب.">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://mhmwdsydthamy110-a11y.github.io/shawarma-elak-demo/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mhmwdsydthamy110-a11y.github.io/shawarma-elak-demo/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/baloo-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="stylesheet" href="brand.css?v=2">
-<link rel="stylesheet" href="cart.css?v=2">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="brand.css?v=5">
+<link rel="stylesheet" href="cart.css?v=5">
+<style>
+/* ---------- product pages ---------- */
+.pdp{background:var(--ink);color:var(--cream);padding:96px var(--pad) 140px;min-height:100vh}
+.pdp .cart-add,.pdp-sticky .cart-add{position:static;inset:auto;transform:none;width:auto;height:auto;min-width:0;border-radius:100px;padding:16px 34px;font-size:16px;font-weight:700;font-family:var(--sans);background:var(--orange);color:#1A120D;display:inline-flex;align-items:center;justify-content:center}
+.pdp .cart-add:hover,.pdp-sticky .cart-add:hover{transform:translateY(-2px)}
+.pdp .cart-add.is-added{background:var(--orange2);color:#1A120D}
+.pdp-back{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:18px}
+.pdp-grid{display:grid;gap:22px}
+@media(min-width:860px){.pdp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:44px}}
+.pdp-media{border-radius:22px;overflow:hidden;background:var(--cream2);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.pdp-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pdp-kick{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--orange);margin-bottom:10px}
+.pdp h1{font-family:var(--display);font-size:clamp(28px,7vw,44px);line-height:1.15;color:var(--cream);margin-bottom:14px}
+.pdp-desc{font-size:16.5px;line-height:1.9;color:rgba(255,247,236,.82);margin-bottom:18px}
+.pdp-price{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-size:30px;color:var(--orange2);margin-bottom:6px}
+.pdp-price small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.pdp-sizes{margin:18px 0 6px}
+.pdp-sizes p{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.pdp-sizes label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--rule);border-radius:14px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.pdp-sizes input{accent-color:var(--orange)}
+.pdp-sizes label.on{border-color:var(--orange);background:rgba(255,255,255,.06)}
+.pdp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pdp-add{padding:16px 34px;font-size:16px}
+.pdp-note{font-family:var(--sans);font-size:13px;line-height:1.8;color:var(--muted);margin-top:18px}
+.pdp-sticky{position:fixed;inset-inline:0;bottom:0;z-index:55;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:rgba(18,12,9,.94);border-top:1px solid rgba(255,247,236,.12);backdrop-filter:blur(8px)}
+.pdp-sticky b{font-family:var(--display);font-size:20px;color:var(--orange2)}
+@media(min-width:860px){.pdp-sticky{display:none}}
+/* ---------- menu rows with thumbs ---------- */
+.mcol ul.items li.mi{padding:0}
+.mi-link{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0}
+.mi-th{width:56px;height:56px;border-radius:14px;object-fit:cover;background:rgba(0,0,0,.15)}
+.mi-tx{min-width:0}
+.mi-link .nm{display:block;font-weight:700}
+.mi-link .nm em{display:block;font-style:normal;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:3px;font-weight:400}
+.mi-link .pr{font-family:var(--display);font-size:17px;color:var(--orange2);white-space:nowrap}
+.mi-link:hover .nm{color:var(--orange2)}
+
+.hero--card{display:flex;flex-direction:column;justify-content:flex-start;min-height:auto;padding-top:74px;background:radial-gradient(120% 70% at 82% 0%,rgba(255,255,255,.10),transparent 62%),var(--ink)}
+.hero--card .hero-veil{display:none}
+.hero--card .hero-in{padding-top:18px}
+.hero--card h1{line-height:1.06;margin-bottom:6px}
+.hero--card .hero-sub{margin-top:26px}
+.hero-card{display:block;width:calc(100% - 2*var(--pad));max-width:560px;margin:0 auto 20px;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero--card .hero-facts{margin-top:clamp(20px,5vw,30px)}
+@media(min-width:860px){.hero--card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:110px var(--pad) 40px;max-width:var(--wrap);margin-inline:auto}.hero-card{order:2;margin:0;width:100%}.hero--card .hero-in{order:1;padding-top:0}.hero--card .hero-facts{grid-column:1/-1}}
+</style>
 </head>
-<body class="site-elak" data-cart-key="elak" data-site-name="شاورما إلك" data-ig="shawarma_elak" data-wa="966533324298" data-menu="ul.items > li" data-branches='["حي السلامة", "حي القرينية", "حي العدل", "حي القوزين"]'>
+<body class="site-elak" data-cart-key="elak" data-site-name="شاورما إلك" data-ig="shawarma_elak" data-wa="966533324298" data-menu="ul.items > li" data-branches='["حي السلامة", "حي القرينية", "حي العدل", "حي القوزين"]'><div class="demo-bar" role="note">نموذج عرض تجريبي، ليس الموقع الرسمي للمطعم، والطلب هنا لا يوصل للمطعم.</div><style>.demo-bar{position:relative;z-index:200;background:#111;color:#fff;font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:8px 14px}</style>
 
 <header class="head" id="head">
   <div class="head-in">
-    <a class="mark" href="#top" aria-label="شاورما إلك">
+    <a class="mark" href="index.html" aria-label="شاورما إلك">
       <span class="mark-ar">شاورما إلك</span>
       <span class="mark-en">SHAWARMA ELAK</span>
     </a>
     <nav class="nav" aria-label="التنقل">
-      <a href="#menu">المنيو</a>
-      <a href="#story">عن المطعم</a>
-      <a href="#branches">الفروع</a>
-      <a href="#order">اطلب</a>
+      <a href="index.html#menu">المنيو</a>
+      <a href="index.html#story">عن المطعم</a>
+      <a href="index.html#branches">الفروع</a>
+      <a href="index.html#order">اطلب</a>
     </nav>
     <a class="btn btn-sm" href="https://wa.me/966533324298" target="_blank" rel="noopener">اطلب الآن</a>
   </div>
@@ -37,7 +91,7 @@
 <main id="top">
 
   <section class="hero hero--card">
-    <img class="hero-card" src="img/hero.jpg" alt="بوكس أنا وإنت من شاورما إلك" fetchpriority="high" width="900" height="900">
+    <img class="hero-card" src="img/hero.webp" alt="بوكس أنا وإنت من شاورما إلك" fetchpriority="high" width="900" height="675">
     <div class="hero-veil"></div>
     <div class="hero-in">
       <p class="kick">جدة · عدة فروع</p>
@@ -55,11 +109,7 @@
     </ul>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>شاورما محمر</span><i>·</i><span>صاروخ</span><i>·</i><span>برجر</span><i>·</i><span>بوكس اللمة</span><i>·</i><span>شاورما محمر</span><i>·</i><span>صاروخ</span><i>·</i><span>برجر</span><i>·</i><span>بوكس اللمة</span><i>·</i>
-    </div>
-  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>شاورما محمر</span><i>·</i><span>صاروخ</span><i>·</i><span>برجر</span><i>·</i><span>بوكس اللمة</span><i>·</i><span>شاورما محمر</span><i>·</i><span>صاروخ</span><i>·</i><span>برجر</span><i>·</i><span>بوكس اللمة</span><i>·</i></div></div>
 
   <section class="sec story" id="story">
     <div class="wrap">
@@ -67,16 +117,12 @@
       <h2 class="h2">إلك، فن الاحتراف</h2>
       <div class="story-grid">
         <p class="lede">«شعارنا الجودة والإتقان» — شاورما تُحمَّر على الخبز، صاروخ، وبرجر، وبوكسات تجمع كل شي في طلب واحد.</p>
-        <div class="story-body">
-          <p>المنيو فيه شاورما بالخبز الشامي أو التورتيلا، وصاروخ، وبرجر لحم ودجاج، وبطاطس ودجز، وصوصات إلك.</p>
-          <p>عدة فروع في جدة — اختر الفرع من السلة قبل ما ترسل الطلب.</p>
-        </div>
+        <div class="story-body"><p>المنيو فيه شاورما بالخبز الشامي أو التورتيلا، وصاروخ، وبرجر لحم ودجاج، وبطاطس ودجز، وصوصات إلك.</p>
+          <p>عدة فروع في جدة — اختر الفرع من السلة قبل ما ترسل الطلب.</p></div>
       </div>
-      <div class="stat-row">
-        <div class="stat"><b>٢٨</b><span>بوكس شاورما محمر يبدأ من</span></div>
+      <div class="stat-row"><div class="stat"><b>٢٨</b><span>بوكس شاورما محمر يبدأ من</span></div>
         <div class="stat"><b>١٧</b><span>ساندوتش محمر بـ</span></div>
-        <div class="stat"><b>٤</b><span>الصوصات والجانبيات من</span></div>
-      </div>
+        <div class="stat"><b>٤</b><span>الصوصات والجانبيات من</span></div></div>
     </div>
   </section>
 
@@ -85,64 +131,81 @@
       <div class="sec-head">
         <p class="kick">المنيو</p>
         <h2 class="h2">منيو إلك</h2>
-        <p class="note">الأسعار بالريال من قائمة إلك الرسمية على تطبيقات التوصيل (فرع السلامة)، وقد تختلف قليلًا بين الفروع.</p>
+        <p class="note">الأسعار بالريال من قائمة إلك على تطبيقات التوصيل (فرع السلامة)، وقد تختلف قليلًا بين الفروع.</p>
       </div>
       <div class="menu-grid">
-        <div class="mcol">
-          <h3>شاورما</h3>
+        <div class="mcol"><h3>جديدنا خبز محمر</h3>
           <ul class="items">
-          <li><span class="nm">شاورما صغير</span><span class="pr">١٢</span></li>
-          <li><span class="nm">ساندوتش دجاج شامي 90</span><span class="pr">١١</span></li>
-          <li><span class="nm">شاورما صاروخ كبير</span><span class="pr">١٤</span></li>
-          <li><span class="nm">ساندوتش شاورما محمر</span><span class="pr">١٧</span></li>
-          <li><span class="nm">شاورما توينز</span><span class="pr">٢٧</span></li>
-          <li><span class="nm">روجها شاورما</span><span class="pr">٢٨</span></li>
-          <li><span class="nm">صحن عربي</span><span class="pr">٢٥</span></li>
-          <li><span class="nm">صحن عربي دبل</span><span class="pr">٣٤</span></li>
+          <li class="mi"><a class="mi-link" href="p/p01.html"><img class="mi-th" src="img/m/elak-p01.webp" alt="بوكس اللمه محمر" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس اللمه محمر<em>30 قطعة من شاورما مشوية مع خبز محمص</em></span></span><span class="pr">١٢٥</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p02.html"><img class="mi-th" src="img/m/elak-p02.webp" alt="بوكس شاورما محمر دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس شاورما محمر دبل<em>12 قطعة من الشاورما المشوية مع خبز محمص</em></span></span><span class="pr">٤٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p03.html"><img class="mi-th" src="img/m/elak-p03.webp" alt="تشيزي بوكس" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">تشيزي بوكس<em>8 قطع شاورما + بطاطس + صوص جبن + صوص كوكتيل + صوص ثوم +كتشب</em></span></span><span class="pr">٣٥</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p04.html"><img class="mi-th" src="img/m/elak-p04.webp" alt="بوكس شاورما محمر" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس شاورما محمر<em>6 شرائح من الشاورما المشوية مع خبز محمص</em></span></span><span class="pr">٢٨</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p05.html"><img class="mi-th" src="img/m/elak-p05.webp" alt="شاورما توينز" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شاورما توينز<em>2 شاورما دجاج</em></span></span><span class="pr">٢٧</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p06.html"><img class="mi-th" src="img/m/elak-p06.webp" alt="ساندوتش شاورما محمر" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ساندوتش شاورما محمر<em>من قسم جديدنا خبز محمر.</em></span></span><span class="pr">١٧</span></a></li>
           </ul>
-          <h3>بوكسات</h3>
+          <h3>العروض</h3>
           <ul class="items">
-          <li><span class="nm">بوكس شاورما محمر<em>ست شرائح شاورما مشوية مع خبز محمر</em></span><span class="pr">٢٨</span></li>
-          <li><span class="nm">بوكس شاورما محمر دبل<em>اثنتا عشرة قطعة</em></span><span class="pr">٤٩</span></li>
-          <li><span class="nm">تشيزي بوكس</span><span class="pr">٣٥</span></li>
-          <li><span class="nm">بوكس أنا وإنت</span><span class="pr">٦٢</span></li>
-          <li><span class="nm">كرانش بوكس</span><span class="pr">٦٢</span></li>
-          <li><span class="nm">صندوق السعادة</span><span class="pr">٦٢</span></li>
-          <li><span class="nm">بوكس تيربو الشاورما</span><span class="pr">٧٩</span></li>
-          <li><span class="nm">بوكس اللمة</span><span class="pr">١١٠</span></li>
-          <li><span class="nm">بوكس اللمه محمر<em>ثلاثون قطعة</em></span><span class="pr">١٢٥</span></li>
+          <li class="mi"><a class="mi-link" href="p/p07.html"><img class="mi-th" src="img/m/elak-p07.webp" alt="العودة 1" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">العودة 1<em>تتضمن وجبة &quot;تشيكن كرانش&quot;، ووجبة برجر من اختيارك، بالإضافة إلى شاي مثلج مجاني مع الكوب الذي يمكنك الاحتفاظ به.</em></span></span><span class="pr">٥٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p08.html"><img class="mi-th" src="img/m/elak-p08.webp" alt="العودة 2" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">العودة 2<em>٢ روجها شاورما ايس تي و كوب مجاناً</em></span></span><span class="pr">٥٦</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p09.html"><img class="mi-th" src="img/m/elak-p09.webp" alt="كرانش بوكس" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">كرانش بوكس<em>من قسم العروض.</em></span></span><span class="pr">٦٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p10.html"><img class="mi-th" src="img/m/elak-p10.webp" alt="بوكس أنا وإنت" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس أنا وإنت<em>ايس تي + كوب مجاناً</em></span></span><span class="pr">٦٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p11.html"><img class="mi-th" src="img/m/elak-p11.webp" alt="صندوق السعادة" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">صندوق السعادة<em>من قسم العروض.</em></span></span><span class="pr">٦٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p12.html"><img class="mi-th" src="img/m/elak-p12.webp" alt="بوكس أنا وإنت" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس أنا وإنت<em>ايس تي + كوب مجاناً</em></span></span><span class="pr">٦٢</span></a></li>
           </ul>
-        </div>
-        <div class="mcol">
-          <h3>برجر</h3>
+          <h3>شاورما الدجاج</h3>
           <ul class="items">
-          <li><span class="nm">برجر لحم سنقل</span><span class="pr">١٩</span></li>
-          <li><span class="nm">برجر دجاج سنقل</span><span class="pr">١٨</span></li>
-          <li><span class="nm">برجر لحم دبل</span><span class="pr">٢٢</span></li>
-          <li><span class="nm">برجر دجاج دبل</span><span class="pr">٢٢</span></li>
-          <li><span class="nm">وجبة برجر لحم سنقل</span><span class="pr">٢٩</span></li>
-          <li><span class="nm">وجبة برجر دجاج سنقل</span><span class="pr">٢٨</span></li>
-          </ul>
-          <h3>جانبيات ومشروبات</h3>
+          <li class="mi"><a class="mi-link" href="p/p13.html"><img class="mi-th" src="img/m/elak-p13.webp" alt="ساندوتش دجاج شامي 90" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ساندوتش دجاج شامي 90<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">١١</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p14.html"><img class="mi-th" src="img/m/elak-p14.webp" alt="شاورما صغير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شاورما صغير<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">١٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p15.html"><img class="mi-th" src="img/m/elak-p15.webp" alt="شاورما صاروخ كبير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شاورما صاروخ كبير<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">١٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p16.html"><img class="mi-th" src="img/m/elak-p16.webp" alt="صحن عربي" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">صحن عربي<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">٢٥</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p17.html"><img class="mi-th" src="img/m/elak-p17.webp" alt="صحن عربي دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">صحن عربي دبل<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">٣٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p18.html"><img class="mi-th" src="img/m/elak-p18.webp" alt="بوكس تيربو الشاورما" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس تيربو الشاورما<em>3 ساندويتشات شاورما بخبز البطاطس + ثومية + صوص إلك الخاص + بطاطس + بيبسي</em></span></span><span class="pr">٧٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p19.html"><img class="mi-th" src="img/m/elak-p19.webp" alt="بوكس اللمه ميكس شاورما وبرجر" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس اللمه ميكس شاورما وبرجر<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">١١٠</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p20.html"><img class="mi-th" src="img/m/elak-p20.webp" alt="بوكس اللمة" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس اللمة<em>من قسم شاورما الدجاج.</em></span></span><span class="pr">١١٠</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p21.html"><img class="mi-th" src="img/m/elak-p21.webp" alt="روجها شاورما" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">روجها شاورما<em>المكونات شاورما دجاج بطاطس صوص جبن صوص ثوميه كاتشب صوص الك الخاص</em></span></span><span class="pr">٢٨</span></a></li>
+          </ul></div>
+        <div class="mcol"><h3>البرجر</h3>
           <ul class="items">
-          <li><span class="nm">بطاطس صغير</span><span class="pr">٩</span></li>
-          <li><span class="nm">بطاطس كبير</span><span class="pr">١٣</span></li>
-          <li><span class="nm">بطاطس ودجز</span><span class="pr">١٥</span></li>
-          <li><span class="nm">روجها بطاطس</span><span class="pr">٢٢</span></li>
-          <li><span class="nm">كوكتيل</span><span class="pr">٤</span></li>
-          <li><span class="nm">شطة</span><span class="pr">٤</span></li>
-          <li><span class="nm">بيبسي</span><span class="pr">٤</span></li>
-          <li><span class="nm">سفن اب</span><span class="pr">٤</span></li>
-          <li><span class="nm">ميرندا برتقال</span><span class="pr">٤</span></li>
-          <li><span class="nm">مياه</span><span class="pr">٢</span></li>
+          <li class="mi"><a class="mi-link" href="p/p22.html"><img class="mi-th" src="img/m/elak-p22.webp" alt="برجر لحم سنقل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">برجر لحم سنقل<em>من قسم البرجر.</em></span></span><span class="pr">١٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p23.html"><img class="mi-th" src="img/m/elak-p23.webp" alt="برجر دجاج سنقل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">برجر دجاج سنقل<em>من قسم البرجر.</em></span></span><span class="pr">١٨</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p24.html"><img class="mi-th" src="img/m/elak-p24.webp" alt="برجر لحم دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">برجر لحم دبل<em>من قسم البرجر.</em></span></span><span class="pr">٢٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p25.html"><img class="mi-th" src="img/m/elak-p25.webp" alt="برجر دجاج دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">برجر دجاج دبل<em>من قسم البرجر.</em></span></span><span class="pr">٢٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p26.html"><img class="mi-th" src="img/m/elak-p26.webp" alt="وجبة برجر لحم سنقل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">وجبة برجر لحم سنقل<em>من قسم البرجر.</em></span></span><span class="pr">٢٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p27.html"><img class="mi-th" src="img/m/elak-p27.webp" alt="وجبة برجر دجاج سنقل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">وجبة برجر دجاج سنقل<em>من قسم البرجر.</em></span></span><span class="pr">٢٨</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p28.html"><img class="mi-th" src="img/m/elak-p28.webp" alt="وجبة برجر لحم دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">وجبة برجر لحم دبل<em>من قسم البرجر.</em></span></span><span class="pr">٣٥</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p29.html"><img class="mi-th" src="img/m/elak-p29.webp" alt="وجبة برجر دجاج دبل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">وجبة برجر دجاج دبل<em>من قسم البرجر.</em></span></span><span class="pr">٣٦</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p30.html"><img class="mi-th" src="img/m/elak-p30.webp" alt="بوكس تريو برجر" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس تريو برجر<em>3 ساندويتشات برجر (دجاج أو لحم) + صوص ثومية + صوص كوكتيل إلك + بطاطس + بيبسي</em></span></span><span class="pr">٧٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p31.html"><img class="mi-th" src="img/m/elak-p31.webp" alt="بوكس البرجر اللمة العائلي" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بوكس البرجر اللمة العائلي<em>من قسم البرجر.</em></span></span><span class="pr">١١٠</span></a></li>
           </ul>
-        </div>
+          <h3>أصناف جانبية</h3>
+          <ul class="items">
+          <li class="mi"><a class="mi-link" href="p/p32.html"><img class="mi-th" src="img/m/elak-p32.webp" alt="كوكتيل" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">كوكتيل<em>من قسم أصناف جانبية.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p33.html"><img class="mi-th" src="img/m/elak-p33.webp" alt="شطة" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شطة<em>من قسم أصناف جانبية.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p34.html"><img class="mi-th" src="img/m/elak-p34.webp" alt="بطاطس صغير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بطاطس صغير<em>من قسم أصناف جانبية.</em></span></span><span class="pr">٩</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p35.html"><img class="mi-th" src="img/m/elak-p35.webp" alt="بطاطس كبير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بطاطس كبير<em>من قسم أصناف جانبية.</em></span></span><span class="pr">١٣</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p36.html"><img class="mi-th" src="img/m/elak-p36.webp" alt="بطاطس ودجز" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بطاطس ودجز<em>من قسم أصناف جانبية.</em></span></span><span class="pr">١٥</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p37.html"><img class="mi-th" src="img/m/elak-p37.webp" alt="روجها بطاطس" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">روجها بطاطس<em>بطاطس صوص جبن صوص ثوميه كاتشب صوص الك الخاص</em></span></span><span class="pr">٢٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p38.html"><img class="mi-th" src="img/m/elak-p38.webp" alt="شطة تركية صغير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شطة تركية صغير<em>من قسم أصناف جانبية.</em></span></span><span class="pr">٣</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p39.html"><img class="mi-th" src="img/m/elak-p39.webp" alt="شطة تركية كبير" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">شطة تركية كبير<em>من قسم أصناف جانبية.</em></span></span><span class="pr">٨</span></a></li>
+          </ul>
+          <h3>المشروبات</h3>
+          <ul class="items">
+          <li class="mi"><a class="mi-link" href="p/p40.html"><img class="mi-th" src="img/m/elak-p40.webp" alt="مياه" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">مياه<em>من قسم المشروبات.</em></span></span><span class="pr">٢</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p41.html"><img class="mi-th" src="img/m/elak-p41.webp" alt="بيبسي" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">بيبسي<em>من قسم المشروبات.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p42.html"><img class="mi-th" src="img/m/elak-p42.webp" alt="سفن اب" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">سفن اب<em>من قسم المشروبات.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p43.html"><img class="mi-th" src="img/m/elak-p43.webp" alt="ميرندا برتقال" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ميرندا برتقال<em>من قسم المشروبات.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p44.html"><img class="mi-th" src="img/m/elak-p44.webp" alt="ميرندا حمضيات" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ميرندا حمضيات<em>من قسم المشروبات.</em></span></span><span class="pr">٤</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p45.html"><img class="mi-th" src="img/m/elak-p45.webp" alt="ايس تي خوخ" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ايس تي خوخ<em>من قسم المشروبات.</em></span></span><span class="pr">٦</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p46.html"><img class="mi-th" src="img/m/elak-p46.webp" alt="ايس تي ليمون" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ايس تي ليمون<em>من قسم المشروبات.</em></span></span><span class="pr">٦</span></a></li>
+          <li class="mi"><a class="mi-link" href="p/p47.html"><img class="mi-th" src="img/m/elak-p47.webp" alt="ايس تي نعناع" loading="lazy" width="56" height="56"><span class="mi-tx"><span class="nm">ايس تي نعناع<em>من قسم المشروبات.</em></span></span><span class="pr">٦</span></a></li>
+          </ul></div>
       </div>
+      
     </div>
   </section>
 
   <section class="band">
-    <img src="img/band.jpg" alt="بوكس شاورما إلك" loading="lazy" width="900" height="600">
+    <img src="img/band.webp" alt="بوكس شاورما إلك" loading="lazy" width="900" height="450">
     <div class="band-in">
       <p class="kick light">من الفرن</p>
       <h2>خبز محمر، شاورما،<br>وصوص إلك.</h2>
@@ -157,10 +220,10 @@
         <h2 class="h2">فروع إلك</h2>
         <p class="note">عدة فروع في جدة. أوقات العمل تُحدَّث على حسابهم في إنستقرام.</p>
       </div>
-      <div class="branch-grid">
-        <article class="branch">
+      <div class="branch-grid"><article class="branch">
           <h3>حي السلامة</h3>
           <p class="addr">جدة</p>
+          
           
           <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7+%D8%A7%D9%84%D9%83+%D8%AD%D9%8A+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9+%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">الاتجاهات على الخريطة ←</a>
         </article>
@@ -168,11 +231,13 @@
           <h3>حي القرينية</h3>
           <p class="addr">جدة</p>
           
+          
           <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7+%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D9%86%D9%8A%D8%A9+%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">الاتجاهات على الخريطة ←</a>
         </article>
         <article class="branch">
           <h3>حي العدل</h3>
           <p class="addr">جدة</p>
+          
           
           <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7+%D8%A7%D9%84%D9%83+%D8%AD%D9%8A+%D8%A7%D9%84%D8%B9%D8%AF%D9%84+%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">الاتجاهات على الخريطة ←</a>
         </article>
@@ -180,9 +245,9 @@
           <h3>حي القوزين</h3>
           <p class="addr">جدة</p>
           
+          
           <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7+%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D9%82%D9%88%D8%B2%D9%8A%D9%86+%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener">الاتجاهات على الخريطة ←</a>
-        </article>
-      </div>
+        </article></div>
     </div>
   </section>
 
@@ -205,18 +270,16 @@
   <div class="wrap foot-in">
     <p class="foot-mark">شاورما إلك</p>
     <p class="foot-note">جدة · عدة فروع</p>
-    <a class="foot-ig" href="https://www.instagram.com/shawarma_elak/" target="_blank" rel="noopener">@shawarma_elak</a>
-    <p class="preview">معاينة تصميم — ليست الصفحة الرسمية للمطعم.</p>
+    <p class="foot-social">
+      <a class="foot-ig" href="https://www.instagram.com/shawarma_elak/" target="_blank" rel="noopener">إنستقرام @shawarma_elak</a>
+      
+      <a class="foot-ig" href="https://ananinja.com/sa/ar/restaurants/shawarma-elak-1403" target="_blank" rel="noopener">نينجا</a>
+    </p>
+    <p class="preview">معاينة تصميم — ليست الصفحة  للمطعم.</p>
   </div>
 </footer>
 
-<script>
-(function(){
-  var h=document.getElementById('head');
-  var onScroll=function(){ h.classList.toggle('small', window.scrollY>40); };
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-})();
-</script>
-<script src="cart.js?v=2" defer></script>
+<script src="cart.js?v=5" defer></script>
+
 </body>
 </html>

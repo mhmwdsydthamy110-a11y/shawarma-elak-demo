@@ -142,7 +142,7 @@
     }
     var note = el('p', 'cart-note', WA
       ? 'الطلب يوصل مباشرة على واتساب الفرع بالتفاصيل والفرع المختار. ما فيه دفع على الموقع.'
-      : 'أرسل الطلب بالخاص، أو انسخه والصقه في واتساب. ما فيه دفع على الموقع.');
+      : 'انسخ الطلب وابعته في الدايركت على إنستقرام. ما فيه دفع على الموقع.');
     acts.appendChild(note);
     panel.appendChild(acts);
 
@@ -316,4 +316,30 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+
+/* demo-notice */
+(function(){
+  var MSG='\u062f\u0647 \u0646\u0645\u0648\u0630\u062c \u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a\u060c \u0648\u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064a\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645.';
+  var TXT='\u0646\u0645\u0648\u0630\u062c \u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a\u060c \u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064a\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645.';
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var a = t.closest ? t.closest('a[href*="wa.me"],a[href*="instagram.com"],a[href*="ig.me"]') : null;
+    if (a) { if (!window.confirm(MSG)) { e.preventDefault(); e.stopPropagation(); } return; }
+    var b = t.closest ? t.closest('button.cart-btn,a.cart-btn') : null;
+    if (b && /انسخ|اطلب|واتساب/.test(b.textContent)) { window.alert(MSG); }
+  }, true);
+  function addNote(){
+    var sheets = document.querySelectorAll('.cart-sheet,.cart-panel,#cartSheet');
+    for (var i=0;i<sheets.length;i++){
+      var s = sheets[i];
+      if (s.querySelector('.demo-note')) continue;
+      var p = document.createElement('p');
+      p.className = 'demo-note';
+      p.textContent = TXT;
+      p.style.cssText = 'margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.06);font-size:11.5px;line-height:1.6;text-align:center;font-weight:600';
+      s.appendChild(p);
+    }
+  }
+  setInterval(addNote, 400);
 })();
