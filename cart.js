@@ -341,5 +341,21 @@
       s.appendChild(p);
     }
   }
+  function shift(){
+    var bar = document.querySelector('.demo-bar');
+    if (!bar) return;
+    var h = bar.offsetHeight;
+    document.documentElement.style.setProperty('--demo-h', h + 'px');
+    var all = document.body.querySelectorAll('header,.head,.topbar,.bar,nav');
+    for (var i=0;i<all.length;i++){
+      var e = all[i], cs = getComputedStyle(e);
+      if (cs.position === 'fixed' || cs.position === 'sticky') {
+        e.style.top = h + 'px';
+      }
+    }
+    var skip = document.querySelectorAll('.skip,a[href^="#top"]');
+    for (var j=0;j<skip.length;j++){ if (skip[j].textContent.trim().length<3) skip[j].style.display='none'; }
+  }
+  document.addEventListener('DOMContentLoaded', function(){ shift(); setTimeout(shift, 300); setTimeout(shift, 1200); });
   setInterval(addNote, 400);
 })();

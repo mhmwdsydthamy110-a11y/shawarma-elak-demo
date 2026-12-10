@@ -68,9 +68,10 @@
 .hero-card{display:block;width:calc(100% - 2*var(--pad));max-width:560px;margin:0 auto 20px;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .hero--card .hero-facts{margin-top:clamp(20px,5vw,30px)}
 @media(min-width:860px){.hero--card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:110px var(--pad) 40px;max-width:var(--wrap);margin-inline:auto}.hero-card{order:2;margin:0;width:100%}.hero--card .hero-in{order:1;padding-top:0}.hero--card .hero-facts{grid-column:1/-1}}
-</style>
+
+.hero--card::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,10,10,.55) 0%,rgba(12,10,10,.22) 26%,rgba(12,10,10,.72) 58%,rgba(12,10,10,.93) 100%)}</style>
 </head>
-<body class="site-elak" data-cart-key="elak" data-site-name="شاورما إلك" data-ig="shawarma_elak" data-wa="966533324298" data-menu="ul.items > li" data-branches='["حي السلامة", "حي القرينية", "حي العدل", "حي القوزين"]'><div class="demo-bar" role="note">نموذج عرض تجريبي، ليس الموقع الرسمي للمطعم، والطلب هنا لا يوصل للمطعم.</div><style>.demo-bar{position:relative;z-index:200;background:#111;color:#fff;font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:8px 14px}</style>
+<body class="site-elak" data-cart-key="elak" data-site-name="شاورما إلك" data-ig="shawarma_elak" data-wa="966533324298" data-menu="ul.items > li" data-branches='["حي السلامة", "حي القرينية", "حي العدل", "حي القوزين"]'><div class="demo-bar" role="note">نموذج عرض تجريبي، ليس الموقع الرسمي للمطعم، والطلب هنا لا يوصل للمطعم.</div><style>.demo-bar{position:fixed;inset-inline:0;top:0;z-index:9999;background:#111;color:#fff;font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:8px 14px}.hero--card .hero-card{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}.hero--card{position:relative;overflow:hidden}</style>
 
 <header class="head" id="head">
   <div class="head-in">
