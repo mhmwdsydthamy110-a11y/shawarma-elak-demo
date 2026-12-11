@@ -70,7 +70,7 @@
   }
 
   /* ---------- الواجهة ---------- */
-  var bar, badge, barTotal, openBtn, sheet, panel, linesWrap, sumWrap, branchSel, copyBtn, waBtn, toast, toastT;
+  var bar, badge, barTotal, openBtn, sheet, panel, linesWrap, sumWrap, branchSel, copyBtn, preview, preBox, toast, toastT;
 
   function build() {
     bar = el('div', 'cart-bar');
@@ -121,28 +121,27 @@
     panel.appendChild(bodyWrap);
 
     var acts = el('div', 'cart-actions');
-    if (WA) {
-      waBtn = el('a', 'cart-btn primary', 'أرسل الطلب على واتساب');
-      waBtn.href = 'https://wa.me/' + WA;
-      waBtn.target = '_blank';
-      waBtn.rel = 'noopener';
-      acts.appendChild(waBtn);
-      copyBtn = el('button', 'cart-btn ghost', 'انسخ الطلب');
-    } else {
-      copyBtn = el('button', 'cart-btn primary', 'انسخ الطلب');
-    }
+    var showBtn = el('button', 'cart-btn primary', 'اعرض الملخص');
+    showBtn.type = 'button';
+    acts.appendChild(showBtn);
+
+    preview = el('div', 'cart-preview');
+    preview.hidden = true;
+    preview.appendChild(el('p', 'cart-preview-title', 'دي الرسالة اللي كانت هتتبعت للمطعم لو كان ده الموقع الرسمي — معاينة بس، مفيش أي رسالة بتتبعت من هنا.'));
+    preBox = el('pre', 'cart-preview-text', '');
+    preview.appendChild(preBox);
+    copyBtn = el('button', 'cart-btn ghost', 'انسخ الملخص');
     copyBtn.type = 'button';
-    acts.appendChild(copyBtn);
-    if (IG) {
-      var igBtn = el('a', 'cart-btn ghost', 'اطلب عبر إنستقرام');
-      igBtn.href = 'https://ig.me/m/' + IG;
-      igBtn.target = '_blank';
-      igBtn.rel = 'noopener';
-      acts.appendChild(igBtn);
-    }
-    var note = el('p', 'cart-note', WA
-      ? 'الطلب يوصل مباشرة على واتساب الفرع بالتفاصيل والفرع المختار. ما فيه دفع على الموقع.'
-      : 'انسخ الطلب وابعته في الدايركت على إنستقرام. ما فيه دفع على الموقع.');
+    preview.appendChild(copyBtn);
+    acts.appendChild(preview);
+
+    showBtn.addEventListener('click', function () {
+      preview.hidden = !preview.hidden;
+      if (!preview.hidden) { preBox.textContent = orderText(); showBtn.textContent = 'اخفي الملخص'; }
+      else { showBtn.textContent = 'اعرض الملخص'; }
+    });
+
+    var note = el('p', 'cart-note', 'معاينة تصميم: مفيش أي رسالة بتتبعت من الموقع، ومفيش طلب بيوصل للمطعم. للتواصل معاهم استخدم لينك واتساب أو إنستقرام اللي في الصفحة.');
     acts.appendChild(note);
     panel.appendChild(acts);
 
@@ -167,7 +166,7 @@
       var t = orderText();
       function done() {
         copyBtn.textContent = 'تم النسخ ✓';
-        setTimeout(function () { copyBtn.textContent = 'انسخ الطلب'; }, 1800);
+        setTimeout(function () { copyBtn.textContent = 'انسخ الملخص'; }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(t).then(done, fallback);
@@ -309,7 +308,7 @@
       if (!anyPriced()) sumWrap.appendChild(el('p', 'hint', 'المجموع يحدده الفرع.'));
     }
     if (branchSel) branchSel.value = branch;
-    if (waBtn) waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(orderText());
+    if (preBox && preview && !preview.hidden) preBox.textContent = orderText();
   }
 
   function start() { initMenu(); build(); render(); }
